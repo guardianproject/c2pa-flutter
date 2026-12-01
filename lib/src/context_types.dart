@@ -60,7 +60,7 @@ class C2paProgress {
     required this.total,
   });
 
-  /// Fraction complete in [0, 1], or null when [total] does not allow one.
+  /// Fraction complete, from 0 to 1, or null when [total] does not allow one.
   double? get fraction =>
       total > 1 ? (step / total).clamp(0, 1).toDouble() : null;
 

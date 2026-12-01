@@ -32,7 +32,7 @@ dependencies:
   c2pa_flutter:
     git:
       url: https://github.com/guardianproject/c2pa-flutter.git
-      ref: <commit>  # pin a commit so builds are reproducible
+      ref: 0.1.0  # a release tag
 ```
 
 The package is not on pub.dev. The `c2pa_flutter` name there belongs to an unrelated package.

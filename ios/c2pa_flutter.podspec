@@ -7,7 +7,7 @@
 
 Pod::Spec.new do |s|
   s.name             = 'c2pa_flutter'
-  s.version          = '0.0.1'
+  s.version          = '0.1.0'
   s.summary          = 'C2PA Flutter plugin - requires Swift Package Manager'
   s.description      = <<-DESC
 Flutter plugin for C2PA content authenticity. iOS builds require Swift Package Manager.

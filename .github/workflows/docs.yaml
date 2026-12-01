@@ -1,9 +1,9 @@
 name: Documentation
 
+# Publishes the API reference for main to GitHub Pages.
 on:
   push:
-    tags:
-      - "v*"
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -15,6 +15,10 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+env:
+  # Keep in step with ci.yaml.
+  FLUTTER_VERSION: '3.47.9'
+
 jobs:
   build-docs:
     name: Build Documentation
@@ -25,21 +29,15 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.38.6"
-          channel: "stable"
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
 
       - name: Get dependencies
         run: flutter pub get
 
       - name: Generate API documentation
         run: dart doc .
-
-      - name: Create redirect at root
-        run: |
-          # dartdoc generates index.html at root that works fine
-          # Just ensure the base path is correct for GitHub Pages
-          echo "Documentation generated successfully"
-          ls -la ./doc/api/
 
       - name: Upload Documentation Artifact
         uses: actions/upload-pages-artifact@v3
